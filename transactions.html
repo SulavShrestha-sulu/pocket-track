@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="PocketTrack personal income and expense manager">
+<title>All Transactions | PocketTrack</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="dashboard.css">
+</head>
+<body data-page="transactions">
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="brand-mark">P</div><div><strong>PocketTrack</strong><small>Personal Finance</small></div></div>
+  <nav class="nav"><a href="index.html" class=""><span class="ico">▦</span>Dashboard</a>
+<a href="incomes.html" class=""><span class="ico">↗</span>Incomes</a>
+<a href="expenses.html" class=""><span class="ico">↘</span>Expenses</a>
+<a href="transactions.html" class="active"><span class="ico">⇄</span>All Transactions</a>
+<a href="reports.html" class=""><span class="ico">▤</span>Reports</a>
+<a href="settings.html" class=""><span class="ico">⚙</span>Settings</a></nav>
+  <div class="side-note">Your money, clearly managed.<br>All data stays in this browser.</div>
+</aside>
+<main>
+<header class="topbar">
+  <div style="display:flex;align-items:center;gap:12px">
+    <button class="btn secondary mobile-menu" id="menuBtn" aria-label="Open navigation">☰</button>
+    <div><h1>All Transactions</h1><p>Review, search, and manage your money activity.</p></div>
+  </div>
+  <div class="top-actions"><button class="btn" id="addTransactionBtn">＋ Add transaction</button></div>
+</header>
+<section id="pageContent"></section>
+</main>
+</div>
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="modal">
+  <div class="modal-head"><h2 id="modalTitle">Add transaction</h2><button class="btn secondary small" id="closeModal" aria-label="Close">✕</button></div>
+  <form id="transactionForm">
+   <div class="form-grid">
+    <div class="field full"><label for="txTitle">Transaction title *</label><input id="txTitle" maxlength="80" required placeholder="e.g. Monthly salary"></div>
+    <div class="field"><label for="txAmount">Amount *</label><input id="txAmount" type="number" min="0.01" step="0.01" required placeholder="0.00"></div>
+    <div class="field"><label for="txType">Type *</label><select id="txType" required><option value="income">Income</option><option value="expense">Expense</option></select></div>
+    <div class="field"><label for="txCategory">Category *</label><select id="txCategory" required></select></div>
+    <div class="field"><label for="txDate">Date *</label><input id="txDate" type="date" required></div>
+    <div class="field full"><label for="txDescription">Description</label><textarea id="txDescription" rows="3" maxlength="300" placeholder="Optional details"></textarea></div>
+   </div>
+   <div class="modal-actions"><button type="button" class="btn secondary" id="cancelModal">Cancel</button><button type="submit" class="btn" id="saveTxBtn">Save transaction</button></div>
+  </form>
+ </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="storage.js"></script><script src="transactions.js"></script><script src="chart.js"></script><script src="reports.js"></script><script src="script.js"></script>
+</body></html>

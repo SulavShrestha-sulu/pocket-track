@@ -1,0 +1,37 @@
+/* Dashboard-specific refinements */
+.dashboard-welcome {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 18px;
+}
+
+.dashboard-welcome h2 {
+  font-size: 18px;
+  margin: 0;
+  font-weight: 700;
+}
+
+.dashboard-welcome p {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 6px 0 0;
+}
+
+.balance-card {
+  background: linear-gradient(120deg, #302e64, #514d8d);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #fff;
+}
+
+.balance-card .label,
+.balance-card .sub {
+  color: #e0def2;
+}
+
+.balance-card .symbol {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
